@@ -234,7 +234,7 @@ T10 的故障是人为关闭天气服务模拟的。纯提示词版本来就没�
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{results/eval/judge_scores.png}
+\includegraphics[width=0.8\textwidth]{../../results/eval/judge_scores.png}
 \caption{144 次盲评的平均分}
 \end{figure}
 
@@ -279,7 +279,7 @@ T10 的故障是人为关闭天气服务模拟的。纯提示词版本来就没�
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{results/eval/model_accuracy.png}
+\includegraphics[width=0.8\textwidth]{../../results/eval/model_accuracy.png}
 \caption{预测白天状态（0--3 档）的准确率}
 \end{figure}
 
@@ -382,9 +382,9 @@ DeepSeek 直接判断 & 36.2\% & 89.3\% & 0.16 & 0.010 \\
 
 \begin{itemize}
   \item 测试程序：\texttt{scripts/evaluate.py}
-  \item 两轮原始记录：\texttt{results/eval/dialogs\_round1.json}、\texttt{results/eval/dialogs.json}
+  \item 两轮原始记录：\texttt{archive/eval/dialogs\_round1.json}、\texttt{results/eval/dialogs.json}
   \item 全部 252 段对话，可直接阅读：\texttt{results/eval/全部对话.md}
-  \item 盲评结果：\texttt{results/eval/judge.json}；未平衡位置的首次盲评：\texttt{judge\_unbalanced.json}
+  \item 盲评结果：\texttt{results/eval/judge.json}；未平衡位置的首次盲评：\texttt{archive/eval/judge\_unbalanced.json}
   \item 真人盲评表与答案：\texttt{results/eval/盲评表.md}、\texttt{盲评答案.json}
   \item 模型对照：\texttt{results/eval/model.json}
 \end{itemize}

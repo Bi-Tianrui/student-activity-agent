@@ -468,8 +468,11 @@ def export() -> None:
     fig.savefig(OUT / "judge_scores.png", dpi=200)
 
     lines = ["# 全部测试对话", ""]
-    for title, file in (("第一轮（修正前）", "dialogs_round1.json"), ("第二轮（修正后）", "dialogs.json")):
-        data = json.loads((OUT / file).read_text(encoding="utf-8"))
+    round1 = OUT / "dialogs_round1.json"
+    if not round1.exists():
+        round1 = ROOT / "archive" / "eval" / "dialogs_round1.json"
+    for title, path in (("第一轮（修正前）", round1), ("第二轮（修正后）", OUT / "dialogs.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
         lines += [f"# {title}：{data['started']} 至 {data['finished']}", ""]
         for task in TASKS:
             lines += [f"## {task['id']} {task['name']}（{task['kind']}）", "", f"通过标准：{task['need']}", ""]
