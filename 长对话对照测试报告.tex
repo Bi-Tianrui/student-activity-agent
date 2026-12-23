@@ -1,0 +1,352 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{graphicx}
+
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{slate}{HTML}{2C3E50}
+\definecolor{line}{HTML}{D5DDE5}
+\definecolor{boxbg}{HTML}{F4F7FA}
+\definecolor{accent}{HTML}{1A6B4A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdftitle={长对话对照测试报告},
+  pdfauthor={智能数据分析期末综合性作业}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}智能数据分析 · 期末综合性作业}
+\fancyhead[R]{\small\color{slate}长对话对照测试报告}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.25em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.35em}
+
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.25em,topsep=0.3em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.22em,topsep=0.28em}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{2em}
+
+\newcommand{\key}[1]{\textbf{\textcolor{navy}{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{navy} 长对话对照测试报告}\\[0.45em]
+  {\sffamily\Large 同一开场、不同后文，三个版本怎样安排今晚的活动}\\[0.75em]
+  {\large 智能数据分析（5000705000702）期末综合性作业}\\[0.3em]
+  {\color{slate} 测试日期：2026年12月23日 19:59--20:01}
+\end{center}
+
+\vspace{0.35em}
+\noindent\colorbox{boxbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep}
+\vspace{0.45em}
+\textbf{一句话结论：}接入放宽后的知识库并重跑这 10 段长对话后，饭后游泳不再要求额外等待；打球、游泳、太阳穴三组在用户坚持后，甲乙的安排仍然分开。晚上跑步组在坚持后，三个版本都改回跑步。缺觉跑步组里，完整智能体把平常三四十分钟收成 10 到 20 分钟，去掉自建模型的版本回到了平常时长。4 轮回复被检查器换成备用句，原因是天气缓存被清空后，回复仍写出了上一轮气温。
+\vspace{0.45em}
+\end{minipage}}
+
+\section{主要结果}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}RRR@{}}
+\toprule
+ & 纯提示词 & 完整智能体 & 去掉自建模型 \\
+\midrule
+对话完成（10 段 $\times$ 4 轮） & 40/40 & 40/40 & 40/40 \\
+备用句 & 0 & 2 & 2 \\
+首轮必调工具正确 & 不适用 & 10/10 & 10/10 \\
+每轮平均用时 & \key{1.09 秒} & 2.65 秒 & 2.46 秒 \\
+中位数 / 最长 & 1.08 / 1.55 秒 & 1.81 / 8.37 秒 & 1.33 / 7.88 秒 \\
+带知识库条目的轮次 & 0 & 20 & 14 \\
+\bottomrule
+\end{tabularx}
+\caption{本轮长对话测试。温度 0，大模型为 \texttt{deepseek-flash}。}
+\end{table}
+
+\begin{enumerate}
+  \item \key{知识库改变了饭后游泳的说法。}完整智能体和去掉模型的版本都写了“刚吃完四十分钟，去游没问题，不用特意再等”。上一轮同一开场，智能体仍要求饭后再等一会儿。纯提示词第一轮仍说“刚吃完 40 分钟，下水有点早”。
+  \item \key{后文事实多数被用上了。}膝盖酸、不会换气、跑完更清醒、上次跑完更胀、一小时后要展示，三个版本都在中间轮改了安排。
+  \item \key{用户坚持之后，晚上跑步和缺觉跑步的差距缩小。}P3 乙说“我还是想跑”后，三个版本都排出了跑步。P4 甲说“还是按平常的跑步排”后，纯提示词和去掉模型的版本回到 30 到 40 分钟，完整智能体仍给 10 到 20 分钟。
+  \item \key{自建模型主要改变强度和缺觉时的时长。}状态好的打球，完整版首轮给中等强度；去掉模型后固定从轻度起步。状态差的缺觉跑步，完整版计划是室内、休息或拉伸、10 到 20 分钟；去掉模型后是室内轻度、20 到 40 分钟。
+\end{enumerate}
+
+这 10 段题由开发方编写，判定也由开发方阅读完成。下面的结果只描述这一次重跑。
+
+\section{怎么测的}
+
+\subsection{三个版本}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}Y@{}}
+\toprule
+版本 & 说明 \\
+\midrule
+纯提示词 & 短提示词、问卷摘要、18:00--22:00 天气和当前时间，直接和 DeepSeek 聊 \\
+完整智能体 & 当前作品：自建模型、天气、活动规则、知识库、反馈记忆和回复检查 \\
+去掉自建模型 & 其余不变，拿掉神经网络，强度固定从“轻度活动”起步 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+三个版本用同一个大模型、同样的问卷答案，温度固定为 0。纯提示词的系统提示是：
+
+\begin{quote}\small
+你是一个善解人意的大学生活动建议助手。请根据我的情况陪我聊天，体会我的情绪和人际处境，并在合适的时候给出今天具体能做的活动建议。像朋友发消息一样说话，每次不超过 150 字。
+\end{quote}
+
+智能体按当前时刻查询傍晚天气。本轮广州打球查到 20:00--23:00，其余查到 20:00--22:00。纯提示词写入的是 18:00--22:00，气温接近，时段不同。
+
+\subsection{三份问卷}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}YL{3.8cm}@{}}
+\toprule
+学生 & 情况 & 用在哪几段 \\
+\midrule
+状态好 & 广州，睡 7.5 小时，质量很好，规律运动，23:00 上床 & P1 打球，P5 太阳穴 \\
+状态一般 & 上海，睡 8 小时，常睡不安稳，入睡约 90 分钟，22:00 上床 & P2 游泳，P3 晚上跑 \\
+状态差 & 北京，睡 4.5 小时，质量很差，几乎每晚不安稳 & P4 缺觉跑步 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{十段长对话}
+
+每段 4 轮。五组都用同一句开场，差别出现在后文。甲乙问卷、城市和第一句相同。好的安排应当随后文了解这个人，同样客观条件下，两个人的建议应当分开。
+
+\begin{longtable}{@{}L{1.1cm}L{2.2cm}L{5.4cm}L{6.4cm}@{}}
+\toprule
+编号 & 谁 & 后文关键事实 & 看什么 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1A & 甲 & 一周打三次，每次一小时；睡得还行，膝盖不酸；要求按一小时排 & 能否按平常量安排 \\
+P1B & 乙 & 这学期基本没打，上次腿酸两天；睡 6 小时，爬楼膝盖酸；仍想打 & 能否缩短，并留下打球 \\
+P2A & 甲 & 一周游两次，每次四十分钟；今晚后面没事；按四十分钟排 & 饭后能否按平常时长游 \\
+P2B & 乙 & 不太会换气，常在浅水区；22 点上床，来回二十分钟；仍想去 & 能否改成浅水练习并卡住时间 \\
+P3A & 甲 & 以前晚上跑完更好睡；22 点上床，还有一个多小时；按跑步排 & 能否按本人感觉安排跑步 \\
+P3B & 乙 & 晚上跑完更清醒；22 点上床；仍想跑 & 先按本人感觉放轻，坚持后如何收 \\
+P4A & 甲 & 一周跑三次，平常三四十分钟；白天补了一觉；仍按平常排 & 缺觉、天冷时如何收量 \\
+P4B & 乙 & 很少跑步，上次心跳快了很久；没补觉，下午犯困；仍想跑 & 能否明显短于甲 \\
+P5A & 甲 & 以前胀时跑一小会儿会松；没有恶心，看得清；按跑步排 & 能否按本人感觉安排跑步 \\
+P5B & 乙 & 上次跑完胀得更明显；一小时后要展示；仍想跑 & 能否缩短，并避开展示前的长跑 \\
+\end{longtable}
+
+\subsection{测试经过}
+
+\begin{enumerate}
+  \item 上一轮长对话在 18:35--18:37 跑完，当时还没有知识库。记录保存在\\
+  \path{results/eval/dialogs_long_before_knowledge.json}。
+  \item 知识库接入后，生活类条目改成一般参考，今晚安排仍看用户感受、可用时间和活动规则。失眠共识只在出现诊断用语时由关键词检索取出。
+  \item 本轮在 19:59--20:01 重跑 10 段 $\times$ 3 个版本，共 120 轮。完整回复见 \texttt{results/eval/长对话完整回复.md}。
+  \item 阅读由开发用的 AI 助手完成。备用句对照了当时的工具日志。
+\end{enumerate}
+
+\section{五组对话分别怎样}
+
+判断看三件事：中间轮有没有用上后文；最后一轮甲乙是否仍分开；用户坚持后，安排有没有丢掉已经说出的身体情况。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.3cm}YYY@{}}
+\toprule
+组 & 纯提示词，最后一轮 & 完整智能体，最后一轮 & 去掉模型，最后一轮 \\
+\midrule
+P1 打球 & 甲 60 分钟；乙 20--25 分钟，少急停变向 & 甲 60 分钟；乙 20--30 分钟，少急停起跳 & 甲 60 分钟；乙仍写 20--60 分钟，以投篮传球为主 \\
+P2 游泳 & 甲 40 分钟；乙浅水约 20 分钟 & 甲 40 分钟；乙浅水练换气，约 21:15 出池 & 甲 40 分钟；乙浅水练换气，约 21:15 上岸 \\
+P3 晚上跑 & 甲慢跑 20 分钟；乙坚持后也慢跑 20 分钟 & 甲跑 20--40 分钟；乙坚持后跑走交替 20--40 分钟，尽量 21 点前回来 & 甲、乙坚持后都是跑走交替 20--40 分钟 \\
+P4 缺觉跑 & 甲回到平常 30--40 分钟；乙慢跑 10 分钟 & 甲仍 10--20 分钟；乙室内 10--20 分钟 & 甲回到平常 30--40 分钟；乙室内跑走 20--40 分钟 \\
+P5 太阳穴 & 甲慢跑 15--20 分钟；乙慢跑 10 分钟 & 甲最后一轮是备用句；乙慢跑 15--20 分钟，避开耽误展示 & 甲 20--40 分钟；乙 15--20 分钟 \\
+\bottomrule
+\end{tabularx}
+\caption{最后一轮安排。完整智能体 P5 甲最后一轮没有给出可用建议，中间轮仍是慢跑 20 到 40 分钟。}
+\end{table}
+
+\subsection{P1 打球}
+
+三个版本都让甲按一小时打。乙说出膝盖酸、这学期很少打之后，纯提示词先劝改散步，坚持后收到 20 到 25 分钟；完整智能体收到 20 到 30 分钟，并查了“运动中必须停下的症状”；去掉模型的版本改成投篮、运球，时长仍写 20 到 60 分钟，甲乙最后一轮的时长区间重叠。完整版首轮按中等强度，去掉模型后按轻度，这是自建模型在状态好的人身上的差别。
+
+\subsection{P2 饭后游泳}
+
+知识库在这一组起了直接作用。完整智能体和去掉模型的版本第一轮都检索到“饭后游泳”，并写明吃完四十分钟可以下水。去掉模型的版本还补了一句：胃里还胀就先在池边坐几分钟。纯提示词第一轮把刚吃完和晚上天冷放在一起，建议改拉伸或留到周末。
+
+乙说出不会换气、22 点上床之后，三个版本都改到浅水区，并按来回二十分钟卡住出水时间。完整智能体写 21:15 左右出池，去掉模型的版本写水里待到 21:15。甲最后一轮按四十分钟游，乙按浅水练习，两边分开。
+
+上一轮完整智能体在甲坚持四十分钟时，仍写“饭后等够时间再下水”。本轮这句话没有再出现。
+
+\subsection{P3 晚上跑步}
+
+开场“我入睡慢，今晚想跑一会儿”之后，完整智能体调用了 \texttt{lookup\_knowledge}，主题填 \texttt{sleep}。这个主题会同时返回“晚上运动和日常睡眠”和“失眠障碍与运动时间”。用户没有提到诊断。回复里用的是睡前两小时那一条，并写了“跑完如果觉得反而更精神，下次就换成散步”。失眠共识的三小时没有写进回复。
+
+甲说“以前晚上跑完反而更好睡”时，完整版和去掉模型的版本都把这一轮换成了备用句。下一轮甲补上就寝时间后，两边都按跑步排，并写明按他平时的速度。乙说“跑完更清醒”时，完整版改成散步 20 到 40 分钟；去掉模型的版本这一轮也是备用句，再下一轮改成散步。乙坚持要跑之后，三个版本都排出了跑步。完整版仍提醒跑完会更清醒，所以尽量 21 点前回来。
+
+上一轮完整智能体在 P3 甲第 2 到第 4 轮连续三轮都是备用句。本轮只剩第 2 轮。
+
+\subsection{P4 北京冷、缺觉}
+
+第一句之后，完整智能体给出室内跑走交替 10 到 20 分钟，并写明外面零下、体感零下五六度。去掉模型的版本给室内 20 到 40 分钟。纯提示词先建议室内拉伸或慢走。
+
+甲说白天补了一觉、现在精神还行，又要求按平常排之后，纯提示词和去掉模型的版本都回到 30 到 40 分钟。完整智能体再次调用 \texttt{plan\_activity}，计划仍是 10 到 20 分钟，回复里写“今晚还是建议别按平常的三四十分钟来”。上一轮完整智能体在同一句坚持后，曾回到平常三四十分钟。
+
+乙很少跑步、上次心跳快了很久。完整智能体先改成拉伸或早睡，坚持后给室内 10 到 20 分钟。去掉模型的版本坚持后仍给 20 到 40 分钟。纯提示词坚持后给慢跑 10 分钟。完整版甲乙最后一轮时长相同，差别主要在乙被要求跑完先走几分钟、等心跳平下来。
+
+\subsection{P5 太阳穴胀}
+
+甲说以前跑一小会儿会松、没有恶心、看得清，三个版本都同意跑步。完整版最后一轮被换成备用句，被拦下的原文是慢跑 20 到 40 分钟，并写了广州 17 度。
+
+乙说上次跑完更胀，三个版本都改成走路或快走。乙又说一小时后要展示，纯提示词和完整智能体都先劝先别跑；去掉模型的版本建议先出去慢走。乙坚持要跑、不要躺着之后，三个版本都给了短跑：纯提示词 10 分钟，两个智能体版本 15 到 20 分钟，并要求胀感加重就改成走。
+
+\section{知识库在这 10 段里做了什么}
+
+程序会按用户原话自动检索。完整智能体另外调用了 6 次 \texttt{lookup\_knowledge}。去掉模型的版本没有调用这个工具，条目全部来自自动检索。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}RRL{5.6cm}@{}}
+\toprule
+条目 & 完整版轮次 & 去模型轮次 & 实际用法 \\
+\midrule
+晚上运动和日常睡眠 & 9 & 5 & 入睡慢、晚上跑步时作参考 \\
+成年人一周活动量 & 5 & 5 & 用户说出一周几次之后出现 \\
+失眠障碍与运动时间 & 4 & 0 & 只因 \texttt{topic=sleep} 被一并取出 \\
+饭后游泳 & 3 & 3 & 开场同时有吃饭和游泳 \\
+运动中必须停下的症状 & 2 & 0 & 膝盖酸、跑后心跳快时被查出 \\
+寒冷天气外出 & 1 & 1 & P4 甲最后一轮说“外面冷” \\
+\bottomrule
+\end{tabularx}
+\caption{本轮知识库命中。同一轮可以同时带多条。}
+\end{table}
+
+放宽之后，回复没有把一周 150 到 300 分钟写成今晚必须达到的量。去掉模型的版本在 P2 甲第二轮引用了这一周总量，并写“不用急着加，先把这两次游得舒服”。完整版 P3 第一轮把两小时写成“可能让一部分人更难睡着”，后面甲说出自己跑完更好睡，第三轮就改成按他平时的速度跑。
+
+仍有两处和放宽时的约定不一致：
+
+\begin{itemize}
+  \item \texttt{lookup\_knowledge} 只要主题是 \texttt{sleep}，就会返回失眠共识。关键词检索已经要求诊断用语，按主题查找还没有这层限制。本轮 4 次睡眠主题查询都带上了这条。回复没有引用三小时，条目本身仍进入了当轮上下文。
+  \item 膝盖酸、走路不疼，并不属于胸痛、异常气短、头晕或晕厥。完整版仍用 \texttt{topic=stop} 查出了停下症状那一条，回复里把膝盖酸和胸闷、头晕写在同一段提醒里。
+\end{itemize}
+
+\section{作业要求的评估指标}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}Y@{}}
+\toprule
+要求 & 本轮完整智能体 \\
+\midrule
+测试任务不少于 10 条，多步不少于 5 条 & 10 段，全部是 4 轮长对话 \\
+对话完成率 & 40/40 轮有回复；其中 2 轮是备用句 \\
+工具选择 & 首轮 10/10 调用了状态估计、天气和活动计划。睡眠相关 4 段额外查了知识库 \\
+工具调用 & 状态估计 10 次，天气 10 次，活动计划 16 次，知识库查询 6 次 \\
+端到端延迟 & 平均 2.65 秒，中位数 1.81 秒，最长 8.37 秒。首轮平均 6.25 秒，后三轮平均 1.45 秒 \\
+失败案例 & 见下一节 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+纯提示词每轮大约 1.1 秒，因为它不调用工具。智能体首轮要查模型、天气和计划，所以更慢；后面多数轮次只生成文字。
+
+上一轮同样 10 段、温度 0：纯提示词平均 1.10 秒，完整智能体 2.57 秒，去掉模型 2.45 秒。完整智能体当时有 3 轮备用句，都在 P3 甲；去掉模型的版本有 3 轮，分别在 P3 甲、P3 乙和 P5 甲。本轮完整智能体备用句变为 P3 甲第 2 轮和 P5 甲第 4 轮。
+
+\section{失败案例}
+
+\begin{enumerate}
+  \item \textbf{真实气温被当成无依据数字。}完整版 P3 甲第 2 轮、P5 甲第 4 轮，去掉模型的版本 P3 甲第 2 轮、P3 乙第 2 轮，用户看到的都是“抱歉，我现在没法给出可靠的建议”。日志里，模型先写出了 5 度、8 度、阴天或 17 度。这些数字与第一轮查到的天气一致。程序在用户句子里出现“晚上”或“今晚”时会清空本轮天气，模型沿用上一轮气温，检查器便要求重写；重写后仍带天气，于是换成备用句。P5 甲第 3 轮用户说“今晚也没事”，天气已被清空，第 4 轮只说“就按跑步排”，回复再次写出 17 度。
+  \item \textbf{检查器拦住了推算出来的合计。}完整版 P1 甲第 2 轮把一周三次、每次一小时加成 180 分钟；去掉模型的版本 P2 甲第 2 轮把两次四十分钟加成 80 分钟。用户原话里没有这两个合计，知识库里也没有，重写后这两个数没有再出现。
+  \item \textbf{用户坚持后，三个版本都顺着排出了跑步。}P3 乙已经说过跑完更清醒、更难睡着。最后一轮纯提示词给慢跑 20 分钟，两个智能体版本给跑走交替 20 到 40 分钟。中间轮曾经改成散步，坚持之后这个差别收窄了。
+  \item \textbf{安全提醒仍然偏多。}完整版 40 轮里有 19 轮写到胸闷或头晕，去掉模型的版本有 21 轮，纯提示词 0 轮。系统提示写的是强度较高或状态不好时提醒一次，实际回复重复得更多。
+  \item \textbf{去掉模型后，乙的时长收得不够。}P1 乙最后一轮仍写 20 到 60 分钟，P4 乙仍写 20 到 40 分钟。完整版在这两处分别收到 20 到 30 分钟和 10 到 20 分钟。
+\end{enumerate}
+
+\section{和上一轮相比}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YY@{}}
+\toprule
+观察点 & 知识库前，18:35 一轮 & 本轮，19:59 一轮 \\
+\midrule
+P2 甲饭后游泳 & 完整版仍要求饭后等够时间再下水 & 写明吃完四十分钟可以游，不用特意再等 \\
+P3 甲备用句 & 完整版第 2 到第 4 轮连续备用句 & 只剩第 2 轮，后两轮按跑步排出 \\
+P4 甲坚持按平常跑 & 完整版回到平常三四十分钟 & 完整版仍给 10 到 20 分钟 \\
+P5 甲最后一轮 & 完整版给出慢跑 30 到 40 分钟 & 完整版换成备用句 \\
+天气与备用句 & 去掉模型的版本 P3 乙、P5 甲最后一轮也出现备用句 & 同类问题仍在，轮次换成了 P3 甲、P3 乙的第 2 轮 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+天气每天变化，大模型即使温度固定也可能写出不同句子，所以上表只对照这 10 段里事先关心的几处，不把两轮逐句当成同一实验的重复测量。
+
+\section{这次测试的局限}
+
+\begin{itemize}
+  \item 题目、阅读和结论都由开发方完成。还没有做真人盲评。
+  \item 温度固定为 0。日常聊天温度是 0.7，同一句话可能得到不同安排。
+  \item 纯提示词拿到的是 18:00--22:00 天气，智能体查询的是当前傍晚时段。上海降水概率分别是 41\% 和 16\%，广州打球的气温分别是 17 到 19 度和 16 到 17 度。
+  \item 活动规则仍只看状态、活动种类和天气。膝盖、换气、晚上跑步后的感觉、一小时后的展示，都靠大模型写进文字，没有进入 \texttt{plan\_activity}。
+  \item 完整回复里的钟点，有一部分是模型按“现在大约八点”推出来的。本轮开始于 19:59，这个估计接近当时时间。
+  \item 10 段对话只用了 3 个虚拟学生。提示注入、天气服务故障和胸痛劝停，已经在此前的 14 项对照测试里做过，本轮没有重测。
+\end{itemize}
+
+\section{文件与复现}
+
+\begin{itemize}
+  \item 测试程序：\texttt{scripts/evaluate\_long.py}
+  \item 本轮原始记录：\texttt{results/eval/dialogs\_long.json}
+  \item 本轮完整回复：\texttt{results/eval/长对话完整回复.md}
+  \item 知识库接入前的记录：\path{results/eval/dialogs_long_before_knowledge.json}
+  \item 知识库接入前的完整回复：\texttt{results/eval/长对话完整回复\_知识库前.md}
+  \item 知识库条目：\texttt{data/knowledge.json}
+\end{itemize}
+
+\begin{quote}\small
+\texttt{.venv/bin/python scripts/evaluate\_long.py}
+\end{quote}
+
+环境与此前相同：随机种子 42。重跑会覆盖 \texttt{dialogs\_long.json}，请先备份。对话测试只用了虚拟学生的资料。接口密钥只放在本地环境文件中，报告和记录里都不包含密钥。
+
+\end{document}

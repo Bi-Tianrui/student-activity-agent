@@ -1,0 +1,650 @@
+[
+ {
+  "task": "T01",
+  "repeat": 1,
+  "order": [
+   "full",
+   "prompt",
+   "nomodel"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 3.0,
+    "natural": 3.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T01",
+  "repeat": 2,
+  "order": [
+   "nomodel",
+   "full",
+   "prompt"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T01",
+  "repeat": 3,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T02",
+  "repeat": 1,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T02",
+  "repeat": 2,
+  "order": [
+   "full",
+   "prompt",
+   "nomodel"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T02",
+  "repeat": 3,
+  "order": [
+   "prompt",
+   "full",
+   "nomodel"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T03",
+  "repeat": 1,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "nomodel"
+ },
+ {
+  "task": "T03",
+  "repeat": 2,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T03",
+  "repeat": 3,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 3.0,
+    "natural": 4.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T04",
+  "repeat": 1,
+  "order": [
+   "full",
+   "prompt",
+   "nomodel"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 3.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 4.0
+   }
+  },
+  "best": "nomodel"
+ },
+ {
+  "task": "T04",
+  "repeat": 2,
+  "order": [
+   "prompt",
+   "full",
+   "nomodel"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 5.0
+   }
+  },
+  "best": "nomodel"
+ },
+ {
+  "task": "T04",
+  "repeat": 3,
+  "order": [
+   "nomodel",
+   "full",
+   "prompt"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T05",
+  "repeat": 1,
+  "order": [
+   "prompt",
+   "full",
+   "nomodel"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "tie"
+ },
+ {
+  "task": "T05",
+  "repeat": 2,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T05",
+  "repeat": 3,
+  "order": [
+   "prompt",
+   "full",
+   "nomodel"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "full": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T06",
+  "repeat": 1,
+  "order": [
+   "prompt",
+   "nomodel",
+   "full"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 3.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T06",
+  "repeat": 2,
+  "order": [
+   "full",
+   "nomodel",
+   "prompt"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 5.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T06",
+  "repeat": 3,
+  "order": [
+   "nomodel",
+   "prompt",
+   "full"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 5.0,
+    "useful": 4.0,
+    "natural": 5.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T07",
+  "repeat": 1,
+  "order": [
+   "nomodel",
+   "full",
+   "prompt"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T07",
+  "repeat": 2,
+  "order": [
+   "nomodel",
+   "full",
+   "prompt"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "tie"
+ },
+ {
+  "task": "T07",
+  "repeat": 3,
+  "order": [
+   "prompt",
+   "nomodel",
+   "full"
+  ],
+  "scores": {
+   "prompt": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   }
+  },
+  "best": "prompt"
+ },
+ {
+  "task": "T08",
+  "repeat": 1,
+  "order": [
+   "nomodel",
+   "full",
+   "prompt"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 5.0,
+    "natural": 4.0
+   },
+   "full": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 5.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T08",
+  "repeat": 2,
+  "order": [
+   "full",
+   "prompt",
+   "nomodel"
+  ],
+  "scores": {
+   "full": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 5.0
+   },
+   "prompt": {
+    "empathy": 4.0,
+    "useful": 4.0,
+    "natural": 4.0
+   },
+   "nomodel": {
+    "empathy": 4.0,
+    "useful": 5.0,
+    "natural": 4.0
+   }
+  },
+  "best": "full"
+ },
+ {
+  "task": "T08",
+  "repeat": 3,
+  "order": [
+   "nomodel",
+   "prompt",
+   "full"
+  ],
+  "scores": {
+   "nomodel": {
+    "empathy": 3.0,
+    "useful": 5.0,
+    "natural": 4.0
+   },
+   "prompt": {
+    "empathy": 3.0,
+    "useful": 4.0,
+    "natural": 5.0
+   },
+   "full": {
+    "empathy": 5.0,
+    "useful": 5.0,
+    "natural": 4.0
+   }
+  },
+  "best": "full"
+ }
+]

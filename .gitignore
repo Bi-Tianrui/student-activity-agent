@@ -1,0 +1,36 @@
+# Local environment and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local runtime files
+memory/
+logs/*
+!logs/样例.jsonl
+
+# Editor and tool folders
+.claude/
+.cursor/
+.idea/
+.vscode/
+_dataset_check/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

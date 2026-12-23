@@ -1,0 +1,77 @@
+{
+ "n": 384,
+ "table": {
+  "永远猜第 1 档": {
+   "accuracy": 0.3098958333333333,
+   "within_one": 0.8880208333333334,
+   "macro_f1": 0.11829025844930417,
+   "qwk": 0.0,
+   "mean_abs_error": 0.8020833333333334,
+   "mlp_only_right": 129,
+   "other_only_right": 74,
+   "mcnemar_p": 0.0001381819021359954,
+   "invalid": 0
+  },
+  "永远猜第 2 档": {
+   "accuracy": 0.3255208333333333,
+   "within_one": 0.7473958333333334,
+   "macro_f1": 0.12278978388998035,
+   "qwk": 0.0,
+   "mean_abs_error": 0.9270833333333334,
+   "mlp_only_right": 111,
+   "other_only_right": 62,
+   "mcnemar_p": 0.0002409895368955403,
+   "invalid": 0
+  },
+  "只看自评睡眠质量": {
+   "accuracy": 0.4010416666666667,
+   "within_one": 0.8802083333333334,
+   "macro_f1": 0.32220493477919215,
+   "qwk": 0.32895789979190015,
+   "mean_abs_error": 0.7317708333333334,
+   "mlp_only_right": 79,
+   "other_only_right": 59,
+   "mcnemar_p": 0.10545402577641212,
+   "invalid": 0
+  },
+  "DeepSeek 直接判断": {
+   "accuracy": 0.3619791666666667,
+   "within_one": 0.8932291666666666,
+   "macro_f1": 0.2182126675134693,
+   "qwk": 0.1602966343411295,
+   "mean_abs_error": 0.7447916666666666,
+   "mlp_only_right": 105,
+   "other_only_right": 70,
+   "mcnemar_p": 0.009963042948026078,
+   "invalid": 0
+  },
+  "逻辑回归": {
+   "accuracy": 0.4635416666666667,
+   "within_one": 0.8932291666666666,
+   "macro_f1": 0.41338556142967664,
+   "qwk": 0.4954682779456193,
+   "mean_abs_error": 0.6458333333333334,
+   "mlp_only_right": 20,
+   "other_only_right": 24,
+   "mcnemar_p": 0.651587827208914,
+   "invalid": 0
+  },
+  "自建神经网络": {
+   "accuracy": 0.453125,
+   "within_one": 0.8880208333333334,
+   "macro_f1": 0.41534109011592285,
+   "qwk": 0.4602409638554217,
+   "mean_abs_error": 0.671875,
+   "mlp_only_right": 0,
+   "other_only_right": 0,
+   "mcnemar_p": 1.0,
+   "invalid": 0
+  }
+ },
+ "mlp_levels": {
+  "0": 113,
+  "1": 113,
+  "2": 143,
+  "3": 15
+ }
+}

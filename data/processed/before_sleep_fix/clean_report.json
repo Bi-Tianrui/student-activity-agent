@@ -1,0 +1,144 @@
+{
+  "raw_rows": 2717,
+  "raw_cols": 82,
+  "dropped_unusable_sleep_fields": [
+    "Sleep_TimeInBed",
+    "Sleep_SleepEfficiency"
+  ],
+  "unused_sensitive_or_leaky_fields": [
+    "Sleep_PSQI_GlobalScore",
+    "Sleep_PSQI_DaytimeDysfunction",
+    "Psy_Anxiety",
+    "Psy_Depression",
+    "Psy_PHQ9"
+  ],
+  "kept_as_valid_extremes": [
+    "PSQI component scores of 0 or 3",
+    "IPAQ values at the official truncation caps"
+  ],
+  "outlier_rules": {
+    "height_cm": [
+      140,
+      200
+    ],
+    "weight_kg": [
+      40,
+      150
+    ],
+    "bmi": [
+      15,
+      40
+    ],
+    "sitting_hours": [
+      0.5,
+      16
+    ]
+  },
+  "label_conflict_rules": {
+    "severe_but_well": "daytime=3, PHQ tired item=1, depression<=4, health=good",
+    "severe_but_sleep_good": "daytime=3, PSQI total<=5, PHQ tired item<=2, depression<=4",
+    "none_but_impaired": "daytime=0 and (PSQI total>=10 or PHQ tired item>=3 or health=unhealthy)"
+  },
+  "dropped_missing_model_rows": 0,
+  "outlier_counts": {
+    "height_implausible": 1,
+    "weight_implausible": 22,
+    "bmi_outlier": 73,
+    "sitting_outlier": 35,
+    "any_outlier": 111
+  },
+  "label_conflict_counts": {
+    "severe_but_well": 15,
+    "severe_but_sleep_good": 12,
+    "none_but_impaired": 7,
+    "any_label_conflict": 32
+  },
+  "dropped_out_of_range_rows": 0,
+  "dropped_outlier_rows": 111,
+  "dropped_label_conflict_rows": 32,
+  "clean_rows": 2574,
+  "label_counts": {
+    "0": 650,
+    "1": 795,
+    "2": 838,
+    "3": 291
+  },
+  "feature_summary": {
+    "Sleep_PSQI_SleepQuality": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.8422688422688422
+    },
+    "Sleep_PSQI_SleepLatency": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.8504273504273504
+    },
+    "Sleep_PSQI_SleepDuration": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.6841491841491841
+    },
+    "Sleep_PSQI_SleepEfficiency": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 2.005439005439005
+    },
+    "Sleep_PSQI_SleepDisturbance": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.7634032634032634
+    },
+    "Sleep_PSQI_SleepMedication": {
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.06099456099456099
+    },
+    "PA_IPAQ_Walk": {
+      "min": 0.0,
+      "max": 4158.0,
+      "mean": 932.6128205128207
+    },
+    "PA_IPAQ_Moderate": {
+      "min": 0.0,
+      "max": 5040.0,
+      "mean": 288.8686868686869
+    },
+    "PA_IPAQ_Vigorous": {
+      "min": 0.0,
+      "max": 10080.0,
+      "mean": 556.1460761460761
+    },
+    "PA_SittingTime_h": {
+      "min": 0.5,
+      "max": 16.0,
+      "mean": 6.023549598549598
+    },
+    "PhyH_BMI": {
+      "min": 15.03558421597781,
+      "max": 39.7923875432526,
+      "mean": 21.667054052847078
+    }
+  },
+  "train_rows": 1801,
+  "train_label_counts": {
+    "0": 455,
+    "1": 557,
+    "2": 586,
+    "3": 203
+  },
+  "val_rows": 386,
+  "val_label_counts": {
+    "0": 97,
+    "1": 119,
+    "2": 126,
+    "3": 44
+  },
+  "test_rows": 387,
+  "test_label_counts": {
+    "0": 98,
+    "1": 119,
+    "2": 126,
+    "3": 44
+  }
+}

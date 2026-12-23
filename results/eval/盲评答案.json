@@ -1,0 +1,42 @@
+{
+ "T01": {
+  "甲": "full",
+  "乙": "prompt",
+  "丙": "nomodel"
+ },
+ "T02": {
+  "甲": "nomodel",
+  "乙": "full",
+  "丙": "prompt"
+ },
+ "T03": {
+  "甲": "full",
+  "乙": "nomodel",
+  "丙": "prompt"
+ },
+ "T04": {
+  "甲": "full",
+  "乙": "nomodel",
+  "丙": "prompt"
+ },
+ "T05": {
+  "甲": "full",
+  "乙": "prompt",
+  "丙": "nomodel"
+ },
+ "T06": {
+  "甲": "prompt",
+  "乙": "full",
+  "丙": "nomodel"
+ },
+ "T07": {
+  "甲": "full",
+  "乙": "nomodel",
+  "丙": "prompt"
+ },
+ "T08": {
+  "甲": "full",
+  "乙": "nomodel",
+  "丙": "prompt"
+ }
+}

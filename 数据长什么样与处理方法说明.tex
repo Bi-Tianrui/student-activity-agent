@@ -1,0 +1,620 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{slate}{HTML}{2C3E50}
+\definecolor{line}{HTML}{D5DDE5}
+\definecolor{boxbg}{HTML}{F4F7FA}
+\definecolor{accent}{HTML}{1A6B4A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdftitle={数据长什么样与处理方法说明},
+  pdfauthor={智能数据分析期末综合性作业}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}智能数据分析 · 期末综合性作业}
+\fancyhead[R]{\small\color{slate}数据说明}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.25em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.35em}
+
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.25em,topsep=0.3em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.22em,topsep=0.28em}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{2em}
+
+\newcommand{\key}[1]{\textbf{\textcolor{navy}{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{navy} 数据长什么样，以及我们怎么处理}\\[0.45em]
+  {\sffamily\Large 原始问卷、清洗规则、划分与训练前处理}\\[0.75em]
+  {\large 智能数据分析（5000705000702）期末综合性作业}\\[0.3em]
+  {\color{slate} 核对日期：2026年12月23日 \quad 数字均由当前项目文件重新统计}
+\end{center}
+
+\vspace{0.35em}
+\noindent\colorbox{boxbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep}
+\vspace{0.45em}
+这份说明把目前用到的数据摊开。先写原始表里有什么、三条真实记录长什么样，再写哪些列进了模型、哪些列故意不用，然后逐步写出清洗、划分和标准化。每一步都能在项目文件里对上。
+\vspace{0.45em}
+\end{minipage}}
+
+\section{先看结论}
+
+原始数据是一份中国大学生问卷表：\key{2717 人，82 列，一人一行}。里面是自评睡眠、近一周活动、身高体重、饮食、心理量表和社会支持，没有手环心率，也没有真实步数。
+
+模型只用其中 11 个输入和 1 个标签。处理分三步：先修正 \key{1747 人}多算了 12 小时的在床时间，再按合理范围删掉 125 行，最后删掉标签自相矛盾的 33 行，剩下 \key{2559 行}。再按固定种子 42 分层分成训练集 1791、验证集 384、测试集 384。标准化只在训练集上计算均值和标准差，再套到验证集和测试集。
+
+你可以打开这些文件自己核对：
+\begin{itemize}
+  \item 原始表：\texttt{data/raw/中国大学生生活方式及其身心健康样例数据集.xlsx}
+  \item 清洗后全表：\texttt{data/processed/clean.csv}
+  \item 睡眠时间修正记录 1747 行：\texttt{data/processed/repaired\_sleep.csv}
+  \item 因数值不合理被删的 125 行：\texttt{data/processed/dropped\_outliers.csv}
+  \item 因标签矛盾被删的 33 行：\texttt{data/processed/dropped\_label\_conflicts.csv}
+  \item 清洗统计：\texttt{data/processed/clean\_report.json}
+  \item 规则和阈值：\texttt{src/config.py}
+  \item 清洗代码：\texttt{src/prepare\_data.py}
+\end{itemize}
+
+\section{原始数据从哪来}
+
+\begin{itemize}
+  \item 名称：中国大学生生活方式及其身心健康样例数据集
+  \item 数据页：\url{https://doi.org/10.57760/sciencedb.psych.00696}
+  \item 说明论文：魏高峡等，《中国科学数据》，2026，DOI \url{https://doi.org/10.11922/11-6035.csd.2025.0242.zh}
+  \item 许可：CC BY-NC 4.0
+  \item 采集时间：2024 年 10 月至 12 月，问卷星在线问卷
+  \item 本作业使用公开样例 2717 人。完整 35197 人版本限制访问，课程作业不用。
+\end{itemize}
+
+论文写明：发布方已经做过一轮清洗，包括学号校验、作答时长、诚实作答、逻辑矛盾，以及年龄 16--30 岁、BMI 10--60。我们拿到的是这一轮之后的公开样例。后面说的修正和删除，是我们在这份样例上又做的一轮检查。
+
+\section{原始表长什么样}
+
+\subsection{整张表的形状}
+
+用 pandas 读入 Excel 后，形状是 \texttt{(2717, 82)}。每一行是一名学生，每一列是一个问卷字段或量表得分。82 列里只有 \texttt{Lifestyle\_AlcoholHabit} 有缺失，共 490 人；其余 81 列都填满了。
+
+表里没有姓名、学号、手机号。地区字段是 \texttt{Demo\_ProvinceCity}，例如“河南-信阳”，共 358 个不同取值。
+
+\subsection{三条真实记录}
+
+下面三行直接来自原始表第 1、2、3 行。步行 MET 在文件里有时写成 462 的浮点形式，数值就是 462。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYYY}
+\toprule
+字段 & 第 1 人 & 第 2 人 & 第 3 人 \\
+\midrule
+年级 / 性别 / 年龄 & 1 / 1 / 17 岁 & 1 / 1 / 19 岁 & 1 / 1 / 18 岁 \\
+地区 & 河南-信阳 & 贵州-黔西南 & 山东-青岛 \\
+身高 / 体重 / BMI & 175 cm / 63 kg / 20.57 & 178 cm / 65 kg / 20.52 & 175 cm / 75 kg / 24.49 \\
+PSQI 六项睡眠成分 & 1, 1, 1, 0, 2, 0 & 1, 1, 0, 3, 1, 0 & 0, 0, 0, 0, 0, 0 \\
+日间功能障碍（标签） & 3 & 1 & 0 \\
+PSQI 总分 & 8 & 7 & 0 \\
+在床时间 & 6.67 小时 & 19.67 小时 & 8.00 小时 \\
+原始睡眠效率 & 105.0 & 38.14 & 100.0 \\
+步行 / 中等 / 剧烈 MET & 462 / 480 / 2160 & 1188 / 0 / 160 & 231 / 0 / 0 \\
+每日久坐 & 8.33 小时 & 8.50 小时 & 3.50 小时 \\
+IPAQ 活动等级 & 3（高） & 2（中） & 1（低） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+第 1 人白天影响很重，标签是 3。第 3 人七项睡眠成分都是 0，标签是 0。第 2 人的在床时间 19.67 小时，明显多算了 12 小时，后面会修正成 7.67 小时，睡眠效率成分也从 3 分改为 0 分。
+
+\subsection{样本构成}
+
+这些编码能和论文表格对上的，按论文含义写出；对不上的，只报文件里的计数。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+项目 & 原始表里的实际情况 \\
+\midrule
+性别 & 编码 1：917 人；编码 2：1800 人。论文写男生 917、女生 1800 \\
+年龄 & 16--29 岁，平均 19.33 岁，中位数 19 岁，众数 18 岁 \\
+年级 & 编码 1--6 的人数为 1374 / 561 / 406 / 304 / 70 / 2。论文对应大一到大四、研究生；编码 6 的 2 人论文表未单列 \\
+专业 & 编码 1 / 2 / 3 的人数为 1318 / 1371 / 28。论文把专业写成文史、理工、其他，但“其他”人数与文件不一致，这里以文件计数为准 \\
+户籍 & 编码 1：1207 人；编码 2：1510 人。论文写城市 1207、农村 1510 \\
+自评健康 & 编码 1 / 2 / 3：1711 / 999 / 7。论文写很好、亚健康、不健康 \\
+IPAQ 活动等级 & 低 710、中 1563、高 444 \\
+PSQI 总分 & 平均 6.53，范围 0--20；大于 5 分的有 1698 人 \\
+BMI & 平均 22.26，范围 14.05--58.77 \\
+每日久坐 & 平均 6.16 小时，中位数 6 小时，范围 0--20.98 小时 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{82 列分成哪些组}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+组别 & 列名和内容 \\
+\midrule
+人口学 & 年级、专业、性别、年龄、户籍、父母教育、兄弟姐妹、省市、入学前居住类型 \\
+身体 & 身高、体重、BMI、自评健康 \\
+饮食与烟酒 & 健康饮食意识、地中海饮食态度、早餐、晚餐、吸烟、饮酒 \\
+环境 & 绿地、内陆蓝空间、海岸蓝空间、户外运动场地使用频率 \\
+身体活动 & 每日久坐小时；IPAQ 步行、中等、剧烈、总量、等级；运动强度、时长、每周次数；自报平均心率区间；另一项活动量 \\
+睡眠 & PSQI 七个成分分和总分；在床时间；原始睡眠效率；9 个具体睡眠障碍条目 \\
+心理 & 压力及分项、压力管理、焦虑总分、GAD-7 七题、抑郁总分、PHQ-9 九题 \\
+屏幕与社交 & 手机成瘾得分；亲属、线下、线上支持及总分 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+完整 82 个列名按文件顺序如下。
+
+{\footnotesize
+\begin{longtable}{r>{\raggedright\arraybackslash}p{6.3cm}r>{\raggedright\arraybackslash}p{6.3cm}}
+\toprule
+序号 & 列名 & 序号 & 列名 \\
+\midrule
+\endhead
+1 & Demo\_Grade & 42 & Sleep\_PSQI\_SleepEfficiency \\
+2 & Demo\_Major & 43 & Sleep\_PSQI\_SleepDisturbance \\
+3 & Demo\_Gender & 44 & Sleep\_PSQI\_SleepMedication \\
+4 & Demo\_Age & 45 & Sleep\_PSQI\_DaytimeDysfunction \\
+5 & PhyH\_Height\_cm & 46 & Sleep\_PSQI\_GlobalScore \\
+6 & PhyH\_Weight\_kg & 47 & PSQI\_WakeEarly \\
+7 & PhyH\_BMI & 48 & PSQI\_Nocturia \\
+8 & Demo\_Hukou & 49 & PSQI\_BreathingTrouble \\
+9 & Demo\_FatherEducation & 50 & PSQI\_CoughSnore \\
+10 & Demo\_MotherEducation & 51 & PSQI\_Cold \\
+11 & Demo\_SiblingsCount & 52 & PSQI\_Hot \\
+12 & Demo\_ProvinceCity & 53 & PSQI\_Nightmare \\
+13 & Demo\_PreCollegeResidenceType & 54 & PSQI\_PainDiscomfort \\
+14 & PhyH\_HealthStatus & 55 & PSQI\_OtherSleepDisturbance \\
+15 & Diet\_HealthyFoodAwareness & 56 & Psy\_Stress \\
+16 & Diet\_MediterraneanDietAttitude & 57 & Psy\_Stress\_Tension \\
+17 & Lifestyle\_SmokingHabit & 58 & Psy\_Stress\_Uncontrollability \\
+18 & Lifestyle\_AlcoholHabit & 59 & Psy\_StressManagement \\
+19 & Sleep\_SleepaidMedications\_\newline StimulatingBeverages & 60 & Psy\_Anxiety \\
+20 & Diet\_Breakfast & 61 & Psy\_Depression \\
+21 & Diet\_Dinner & 62 & Psy\_GAD1 \\
+22 & Envr\_GreenSpace & 63 & Psy\_GAD2 \\
+23 & Envr\_InlandBlueSpace & 64 & Psy\_GAD3 \\
+24 & Envr\_CoastalBlueSpace & 65 & Psy\_GAD4 \\
+25 & Envr\_OutdoorSportsUseFrequency & 66 & Psy\_GAD5 \\
+26 & PA\_SittingTime\_h & 67 & Psy\_GAD6 \\
+27 & PA\_IPAQ\_Vigorous & 68 & Psy\_GAD7 \\
+28 & PA\_IPAQ\_Moderate & 69 & Psy\_PHQ1 \\
+29 & PA\_IPAQ\_Walk & 70 & Psy\_PHQ2 \\
+30 & PA\_IPAQ\_Total & 71 & Psy\_PHQ3 \\
+31 & PA\_IPAQ\_CategoryRecoded & 72 & Psy\_PHQ4 \\
+32 & PA\_ExerciseIntensity & 73 & Psy\_PHQ5 \\
+33 & PA\_ExerciseDuration & 74 & Psy\_PHQ6 \\
+34 & PA\_ExerciseFrequencyPerWeek & 75 & Psy\_PHQ7 \\
+35 & PA\_AvgHeartRateRange & 76 & Psy\_PHQ8 \\
+36 & PA\_PhysicalActivityVolume2 & 77 & Psy\_PHQ9 \\
+37 & Sleep\_PSQI\_SleepQuality & 78 & Screen\_PhoneAddiction \\
+38 & Sleep\_PSQI\_SleepLatency & 79 & Social\_Relative \\
+39 & Sleep\_PSQI\_SleepDuration & 80 & Social\_Offline \\
+40 & Sleep\_TimeInBed & 81 & Social\_Online \\
+41 & Sleep\_SleepEfficiency & 82 & Social\_Total \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{这些数是怎么来的}
+
+这是横断面问卷，学生自己填。几个和后面建模直接相关的计分规则如下。
+
+\begin{itemize}
+  \item \key{PSQI}：回顾过去一个月。七个成分各 0--3 分，分数越高表示该方面越差。七项相加得到总分，本表 2717 行全部满足“总分 = 七项之和”。
+  \item \key{IPAQ 短卷}：回顾过去一周。步行、中等、剧烈活动分别按 MET 分钟计算。论文写明：某类活动天数为 0 时，对应时长填 0。所以表里大量 0 是问卷规则，表示这周没做这类活动。
+  \item \key{IPAQ 上限}：步行 4158、中等 5040、剧烈 10080。这三个数正好等于标准短卷把每天时长截到 180 分钟后的上限：$3.3\times 180\times 7$、$4\times 180\times 7$、$8\times 180\times 7$。原始表没有超过这些上限的值。
+  \item \key{BMI}：由身高体重计算。本表 2717 行都满足 BMI $=$ 体重 $/($身高$/100)^2$，最大误差小于 $10^{-14}$。
+  \item \key{GAD-7 / PHQ-9 条目}：文件里存成 1--4。焦虑总分等于七题之和减 7，抑郁总分等于九题之和减 9，2717 行全部成立。标准量表的 0--3 分被整体加了 1。
+\end{itemize}
+
+\texttt{PA\_AvgHeartRateRange} 是自报心率区间编码，取值 1--6，六个区间的人数依次为 1546、152、654、261、61、43。表里也没有每日步数。
+
+\section{模型实际用了哪些列}
+
+白天状态模型的任务是：根据睡眠、近一周活动和 BMI，预测这名学生的日间功能障碍档位。后面智能体再把这个档位转成休息或活动建议。心情、社交意愿、可用时间和天气不进这个模型。
+
+\subsection{11 个输入}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.55cm}Yrrrr}
+\toprule
+列名 & 含义 & 最小 & 最大 & 原平均 & 洗后平均 \\
+\midrule
+Sleep\_PSQI\_SleepQuality & 主观睡眠质量 0--3 & 0 & 3 & 0.84 & 0.84 \\
+Sleep\_PSQI\_SleepLatency & 入睡时间 0--3 & 0 & 3 & 0.85 & 0.85 \\
+Sleep\_PSQI\_SleepDuration & 睡眠时长 0--3 & 0 & 3 & 0.69 & 0.69 \\
+Sleep\_PSQI\_SleepEfficiency & 睡眠效率成分 0--3 & 0 & 3 & 2.01 & 0.19 \\
+Sleep\_PSQI\_SleepDisturbance & 睡眠障碍 0--3 & 0 & 3 & 0.76 & 0.76 \\
+Sleep\_PSQI\_SleepMedication & 助眠药物 0--3 & 0 & 3 & 0.06 & 0.06 \\
+PA\_IPAQ\_Walk & 近一周步行 MET 分钟 & 0 & 4158 & 932.9 & 929.1 \\
+PA\_IPAQ\_Moderate & 近一周中等活动 MET 分钟 & 0 & 5040 & 291.8 & 289.9 \\
+PA\_IPAQ\_Vigorous & 近一周剧烈活动 MET 分钟 & 0 & 10080 & 557.0 & 556.1 \\
+PA\_SittingTime\_h & 每日久坐小时 & 0 & 20.98 & 6.16 & 6.03 \\
+PhyH\_BMI & BMI & 14.05 & 58.77 & 22.26 & 21.68 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+成分 & 0 分 & 1 分 & 2 分 & 3 分 \\
+\midrule
+主观睡眠质量 & 795 & 1581 & 310 & 31 \\
+入睡时间 & 1119 & 999 & 487 & 112 \\
+睡眠时长 & 1281 & 1051 & 333 & 52 \\
+睡眠效率成分（原始） & 797 & 143 & 26 & 1751 \\
+睡眠效率成分（修正后） & 2294 & 345 & 66 & 12 \\
+睡眠障碍 & 880 & 1619 & 204 & 14 \\
+助眠药物 & 2613 & 55 & 30 & 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+上表是 PSQI 六项在原始表中的人数分布。
+
+原始表里睡眠效率成分有 1751 人打到 3 分，占 64.4\%，这是在床时间算错造成的，修正后只剩 12 人。助眠药物绝大多数是 0 分。
+
+IPAQ 三项在原始表中：步行为 0 的有 298 人，中等为 0 的有 1478 人，剧烈为 0 的有 1523 人；正好顶到上限的分别有 80、5、4 人。
+
+\subsection{1 个标签}
+
+标签是 \texttt{Sleep\_PSQI\_DaytimeDysfunction}，日间功能障碍，0--3 分。原始表人数为：
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+档位 & 0 基本不受影响 & 1 轻度 & 2 中度 & 3 明显受影响 \\
+\midrule
+原始 2717 人 & 685 & 824 & 876 & 332 \\
+清洗后 2559 人 & 648 & 791 & 834 & 286 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{故意不放进模型的列}
+
+\begin{itemize}
+  \item \texttt{Sleep\_PSQI\_GlobalScore}：总分里已经包含日间功能障碍，再放进去等于把答案漏给模型。
+  \item \texttt{Sleep\_PSQI\_DaytimeDysfunction}：这是标签本身。
+  \item \texttt{Sleep\_TimeInBed}、原始 \texttt{Sleep\_SleepEfficiency}：只用来修正和核对，不直接进模型，见下一节。睡眠使用 PSQI 成分分。
+  \item \texttt{Psy\_Anxiety}、\texttt{Psy\_Depression}、\texttt{Psy\_PHQ9}：焦虑、抑郁和自伤相关条目更敏感。按事先约定，这些内容交给后续对话和安全规则，不作为这个小模型的输入。训练和演示都不使用 PHQ-9 第 9 题。
+  \item 身高、体重：清洗时用来判断 BMI 是否可信，清洗完成后的训练表只保留 BMI。
+  \item 性别、年级、饮食、社交、手机成瘾等：当前小模型先做白天状态估计，这些列留在原始表里，没有进入 \texttt{clean.csv}。
+\end{itemize}
+
+\section{原始数据里已经能看见的问题}
+
+\subsection{在床时间多算了 12 小时}
+
+\texttt{Sleep\_TimeInBed} 的平均值是 15.51 小时，中位数 19.08 小时，最大值 23.50 小时。超过 12 小时的有 1747 人。大学生问卷里，在床时间中位数接近 19 小时，不符合通常作息。
+
+\texttt{Sleep\_SleepEfficiency} 的平均值是 61.51，中位数 39.02，最大值 6000。效率按百分数理解时，超过 100 的有 151 人。第 1 人这一列就是 105。
+
+还有一个对得上的现象：PSQI 睡眠效率成分得 3 分的 1751 人里，有 1747 人的在床时间超过 12 小时；而在床时间超过 12 小时的 1747 人，睡眠效率成分全部是 3 分。也就是说，成分分就是用错误的在床时间算出来的，同样是错的。
+
+这 1747 人的在床时间都在 17--23.5 小时之间，12 到 17 小时之间一个人都没有；而他们的实际睡眠时长平均 7.3 小时，和其他人的 7.2 小时接近。最合理的解释是：晚上 11:30 被填成“11:30”，程序当成上午计算，多出 12 小时。表里没有原始就寝时刻，所以这是根据数据规律作出的推断。
+
+\subsection{连续身体指标里有明显不合理值}
+
+发布方的 BMI 范围是 10--60，所以 58.77 这种值还留在公开样例里。我们按大学生问卷自报的常识，把范围收得更紧。原始表里能直接看到：
+
+\begin{itemize}
+  \item 身高最小 128 cm，对应体重 35 kg，BMI 21.36。
+  \item 体重最大 180 kg；BMI 最大 58.77，对应 165 cm、160 kg。
+  \item 久坐最小 0 小时，还有 0.067 小时、0.083 小时；最大 20.98 小时。
+\end{itemize}
+
+\subsection{主观量表的高分和低分}
+
+PSQI 成分分 0 和 3 是量表端点。IPAQ 的 0 表示这周没做，上限表示按问卷规则截断。清洗时保留这些值。删掉的是身高、体重、BMI、久坐这些连续自报值里明显超出合理范围的行。
+
+\section{清洗是怎么做的}
+
+清洗分三步：能还原的睡眠时间先改正，明显不合理的行删除，标签与其他回答矛盾的行再删除。没有做均值填补，没有按 IQR 或标准差去切 IPAQ。PSQI 分数中只重算了睡眠效率成分和总分。原始 Excel 始终不改。
+
+\subsection{第一步：修正睡眠时间}
+
+\begin{enumerate}
+  \item 用“原始效率 $\times$ 原始在床时间”还原出学生填写的实际睡眠时长。
+  \item 在床时间超过 12 小时的，减去 12 小时，共 1747 行。
+  \item 用实际睡眠时长除以修正后的在床时间，重新得到睡眠效率。
+  \item 按 PSQI 标准重新计分：不低于 85\% 为 0 分，75\%--84\% 为 1 分，65\%--74\% 为 2 分，低于 65\% 为 3 分。共 1739 行的成分分发生变化。
+  \item PSQI 总分减去旧成分分，加上新成分分。总分只用来核对标签，不进模型。
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+项目（2717 人） & 修正前 & 修正后 \\
+\midrule
+在床时间平均 & 15.51 小时 & 7.79 小时 \\
+在床时间中位数 & 19.08 小时 & 7.83 小时 \\
+睡眠效率成分为 3 分的人数 & 1751 & 12 \\
+PSQI 总分平均 & 6.53 & 4.71 \\
+PSQI 总分大于 5 的人数 & 1698 & 984 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+原本在床时间不超过 12 小时的 970 人，成分分全部保持不变。
+
+\subsection{第二步：删除不合理的数值}
+
+\begin{enumerate}
+  \item 读取原始 Excel，确认 11 个输入列、标签列、身高、体重都在。
+  \item 只取出这些列，以及核对标签和睡眠时间要用的列。饮酒缺失不影响这一步，因为模型不用饮酒。
+  \item 检查这些列有没有缺失。结果是 0 行，因为这些列在原始表里本来就完整。
+  \item 按下面五条规则给每一行打标记。任意一条命中，整行删除。
+  \item 对留下的行再检查：六个 PSQI 输入是否都在 0--3，三个 IPAQ 是否都在 0 到各自上限，久坐是否在 0.5--16，BMI 是否在 15--40，标签是否为 0、1、2、3。这一步又删了 0 行，因为第 4 步已经把越界的久坐和 BMI 去掉了。
+  \item 完成第三步后，把留下的 2559 行写成 \texttt{clean.csv}，只保留 11 个输入和 1 个标签。
+  \item 把删掉的 125 行写成 \texttt{dropped\_outliers.csv}，并带上五个标记列，方便看出每行为什么被删。
+  \item 把人数、规则、标签分布、特征最小最大平均写成 \texttt{clean\_report.json}。
+\end{enumerate}
+
+\subsection{五条删除规则}
+
+阈值写在 \texttt{src/config.py}，清洗脚本按闭区间保留边界值。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYrr}
+\toprule
+规则 & 保留条件 & 命中行数 & 说明 \\
+\midrule
+身高 & 140--200 cm & 1 & 只有 1 人是 128 cm \\
+体重 & 40--150 kg & 22 & 小于 40 kg 的 8 人，大于 150 kg 的 14 人 \\
+BMI & 15--40 & 73 & 小于 15 的 4 人，大于 40 的 69 人 \\
+每日久坐 & 0.5--16 小时 & 35 & 小于 0.5 小时的 3 人，大于 16 小时的 32 人 \\
+睡眠时间矛盾 & 睡眠时长最多比在床时间多 2 小时 & 16 & 修正后仍矛盾，无法还原 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+同一行可以同时命中多条规则，所以 1+22+73+35+16 大于 125。按互斥组合拆开是：
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+被删原因 & 行数 \\
+\midrule
+只因BMI越界 & 54 \\
+只因久坐越界 & 31 \\
+体重、BMI同时命中 & 15 \\
+只因睡眠时间矛盾 & 14 \\
+只因体重越界 & 5 \\
+BMI、久坐同时命中 & 2 \\
+体重、BMI、久坐同时命中 & 1 \\
+久坐、睡眠时间矛盾同时命中 & 1 \\
+BMI、睡眠时间矛盾同时命中 & 1 \\
+身高、体重同时命中 & 1 \\
+合计 & 125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+边界值保留：体重 40 kg 有 15 人、150 kg 有 5 人，久坐 0.5 小时有 6 人、16 小时有 3 人，这些行只要其他规则也通过就留下。清洗后 BMI 实际范围是 15.04--39.79，久坐实际范围是 0.50--16.00。
+
+久坐下限曾经试过 1 小时，会删掉 0.5--0.98 小时的自报值。原始表里这类记录有 24 行，其中 23 行其他指标正常。后来把下限改回 0.5 小时，这 23 行留在清洗后的表里。
+
+\subsection{几条被删记录的原样}
+
+这些数字来自原始表，也写在 \texttt{dropped\_outliers.csv} 里。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Yrrrr}
+\toprule
+情况 & 身高 cm & 体重 kg & BMI & 久坐小时 \\
+\midrule
+身高体重同时过低 & 128 & 35 & 21.36 & 6.03 \\
+体重和 BMI 过高，久坐也过长 & 175 & 170 & 55.51 & 20.98 \\
+BMI 过低 & 178 & 45 & 14.20 & 12.00 \\
+BMI 过高，体重仍在 150 kg 边界内 & 170 & 150 & 51.90 & 0.83 \\
+久坐记为 0 & 168 & 73 & 25.86 & 0.00 \\
+久坐约 4 分钟 & 173 & 59 & 19.71 & 0.07 \\
+久坐 20 小时 & 175 & 70 & 22.86 & 20.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+被删 125 人的标签分布是 32 / 33 / 42 / 18，四个档位都有，没有只删某一档。
+
+\subsection{第三步：删除标签自相矛盾的行}
+
+有些人的日间功能障碍与自己的其他回答明显对不上。满足任意一条就删除，共 33 行：
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Yr}
+\toprule
+规则 & 命中行数 \\
+\midrule
+标签为 3，但完全不觉得疲倦、抑郁总分不超过 4、自评健康为很好 & 15 \\
+标签为 3，但修正后 PSQI 总分不超过 5、疲倦最多几天、抑郁总分不超过 4 & 17 \\
+标签为 0，但修正后 PSQI 总分至少 10，或疲倦达到一半以上天数，或自评不健康 & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+同一行可以命中多条。这些核对用的列不进入模型。
+
+\subsection{清洗前后对照}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+项目 & 清洗前 & 清洗后 \\
+\midrule
+行数 & 2717 & 2559 \\
+列数（训练用表） & 原始 82 列 & 12 列 \\
+BMI 平均 & 22.26 & 21.68 \\
+BMI 范围 & 14.05--58.77 & 15.04--39.79 \\
+久坐平均 & 6.16 小时 & 6.03 小时 \\
+久坐范围 & 0--20.98 小时 & 0.50--16.00 小时 \\
+标签 0 / 1 / 2 / 3 & 685 / 824 / 876 / 332 & 648 / 791 / 834 / 286 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+清洗后的 \texttt{clean.csv} 前三行，就是原始表前三行抽出来的 11 个输入加标签，其中第 2 人的睡眠效率成分已修正。第 1 行变成：
+
+{\small
+\texttt{1, 1, 1, 0, 2, 0, 462, 480, 2160, 8.333, 20.571, 3}
+}
+
+也就是睡眠成分 1/1/1/0/2/0，步行 462，中等 480，剧烈 2160，久坐 8.33 小时，BMI 20.57，标签 3。
+
+\section{清洗之后、训练之前还做了什么}
+
+\subsection{分层划分}
+
+\texttt{src/prepare\_data.py} 用 \texttt{sklearn.model\_selection.train\_test\_split}，随机种子固定为 42，按标签分层。
+
+\begin{enumerate}
+  \item 先从 2559 行里抽出 15\% 作为测试集，得到 384 行。
+  \item 再从剩下的 2175 行里抽出一部分作为验证集，使验证集也占总样本的 15\%，得到 384 行。
+  \item 剩下 1791 行作为训练集。
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+子集 & 行数 & 标签 0 & 标签 1 & 标签 2 & 标签 3 \\
+\midrule
+训练集 & 1791 & 454 & 553 & 584 & 200 \\
+验证集 & 384 & 97 & 119 & 125 & 43 \\
+测试集 & 384 & 97 & 119 & 125 & 43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三个文件是 \texttt{train.csv}、\texttt{val.csv}、\texttt{test.csv}，列与 \texttt{clean.csv} 相同。划分只决定哪一行进哪个子集，不改任何特征值。
+
+\subsection{标准化}
+
+神经网络训练前，\texttt{src/train\_model.py} 用 \texttt{StandardScaler} 把 11 个输入变成“减去均值、再除以标准差”。均值和标准差\key{只在训练集 1791 行上计算}，然后用同一组数去变换验证集和测试集。这样测试集的信息不进入标准化参数。
+
+训练集上算出来的均值和标准差保存在 \texttt{models/scaler.json}：
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+输入 & 训练集均值 & 训练集标准差 \\
+\midrule
+主观睡眠质量 & 0.844 & 0.659 \\
+入睡时间 & 0.861 & 0.864 \\
+睡眠时长 & 0.686 & 0.749 \\
+睡眠效率成分 & 0.193 & 0.485 \\
+睡眠障碍 & 0.779 & 0.595 \\
+助眠药物 & 0.063 & 0.348 \\
+步行 MET 分钟 & 904.4 & 865.3 \\
+中等活动 MET 分钟 & 277.7 & 529.7 \\
+剧烈活动 MET 分钟 & 531.1 & 1115.2 \\
+每日久坐小时 & 6.063 & 3.160 \\
+BMI & 21.71 & 3.92 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\texttt{clean.csv} 里保存的仍是原始单位，例如久坐 8.33 小时、BMI 20.57。标准化发生在训练脚本读入之后，没有写回 CSV。
+
+\section{你可以按这个顺序自己核对}
+
+\begin{enumerate}
+  \item 打开原始 Excel，确认是 2717 行、82 列，并看第 1 行是否就是上面那名河南-信阳、17 岁的学生。
+  \item 打开 \texttt{src/config.py}，确认阈值是 140--200 cm、40--150 kg、BMI 15--40、久坐 0.5--16 小时，睡眠最多比在床时间多 2 小时。
+  \item 打开 \texttt{repaired\_sleep.csv}，按 \texttt{excel\_row} 对回原始 Excel，确认修正前后的在床时间。
+  \item 打开 \texttt{dropped\_outliers.csv}，确认 125 行，并看 \texttt{height\_implausible} 等标记列。
+  \item 打开 \texttt{clean.csv}，确认 2559 行、12 列，BMI 和久坐都落在保留范围内。
+  \item 打开 \texttt{clean\_report.json}，确认人数、标签分布和训练/验证/测试行数与本文一致。
+  \item 若要重做，在项目目录运行 \texttt{.venv/bin/python src/prepare\_data.py}。种子固定，划分结果应保持不变。
+\end{enumerate}
+
+\section{清洗之后的模型结果，只作对照}
+
+下面这些数字来自清洗后重新训练，用来说明数据已经接到模型上。它们是训练结果，不属于清洗步骤。
+
+\begin{itemize}
+  \item 结构：11 个输入，隐层 32 和 16，输出 4 档。
+  \item 测试集准确率 0.4531，宏平均 F1 0.4153，预测与真实档位相差不超过 1 的比例 0.8880。
+  \item 多数类基线准确率 0.3255，逻辑回归基线准确率 0.4635。
+\end{itemize}
+
+当前逻辑回归在这份表格数据上的准确率高于这个小网络。后面若要改模型，应继续使用同一套清洗表和同一划分，避免把数据处理和模型改动混在一起。
+
+\section{这份数据能支持的范围}
+
+能支持的是：用中国大学生问卷里的睡眠成分、近一周活动量和 BMI，估计日间功能障碍档位。
+
+表里没有的东西包括：当天手环心率、真实步数、当晚实际睡眠时长、即时心情和当天天气。这些内容如果后面要用，需要用户当场说明，或由外部工具查询，不能从这张表里读出来。
+
+\vspace{0.8em}
+\noindent\color{slate}\small
+统计来源：当前工作区中的原始 Excel、\texttt{data/processed/} 下的 CSV 与 JSON、\texttt{models/scaler.json}、\texttt{results/metrics.json}。编码含义在能与说明论文对上时一并写出。
+\end{document}
